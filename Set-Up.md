@@ -99,13 +99,15 @@ let books = [
 
 const typeDefs = gql`
   type Query {
-    ...
+    authorCount: Int!
+    bookCount: Int!
   }
 `
 
 const resolvers = {
   Query: {
-    ...
+    authorCount: () => authors.length,
+    bookCount: () => books.length
   }
 }
 
@@ -118,3 +120,26 @@ server.listen().then(({ url }) => {
   console.log(`Server ready at ${url}`)
 })
 ```
+
+5. Run `node index.js` to open GraphQL Playground at http://localhost:4000/
+
+6. Add a query to the playground and press play
+
+```
+query {
+  authorCount
+}
+```
+
+the query should return: 
+
+```
+{
+  "data": {
+    "authorCount": 5
+  }
+}
+```
+
+Do the same with _bookCount_
+
