@@ -143,3 +143,40 @@ The query should return:
 }
 ```
 
+7. Add the ability to show all books
+
+```
+const typeDefs = gql`
+  type Book {
+    title: String!
+    author: String!
+    published: Int!
+    genres: [String!]!
+    id: ID!
+  }
+  type Query {
+    ...
+    allBooks: [Book!]!
+  }
+`
+
+const resolvers = {
+  Query: {
+    ...
+    allBooks: () => books
+  }
+}
+```
+
+8. Go to GraphQL Playground and add a query to see if it returns the right info
+
+```
+query {
+  allBooks { 
+    title 
+    author
+    published 
+    genres
+  }
+}
+```
