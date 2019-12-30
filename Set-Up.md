@@ -141,5 +141,5 @@ the query should return:
 }
 ```
 
-Do the same with _bookCount_
+Do the same with `bookCount`
 
