@@ -127,19 +127,19 @@ server.listen().then(({ url }) => {
 
 ```
 query {
+  bookCount
   authorCount
 }
 ```
 
-the query should return: 
+The query should return: 
 
 ```
 {
   "data": {
+    "bookCount": 7,
     "authorCount": 5
   }
 }
 ```
-
-Do the same with `bookCount`
 
