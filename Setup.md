@@ -5,7 +5,7 @@
 3. Install Graph QL and Apollo
 
 ```
-
+npm install --save apollo-server graphql
 ```
 
 4. Create _index.js_ file
