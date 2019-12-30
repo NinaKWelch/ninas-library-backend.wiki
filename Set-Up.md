@@ -180,3 +180,44 @@ query {
   }
 }
 ```
+
+9. Add authors and how many books they have in the library
+
+```
+const typeDefs = gql`
+  ...
+  type Author {
+    name: String!
+    bookCount: Int!
+    id: ID!
+  }
+  type Query {
+    ...
+    allAuthors: [Author!]!
+  }
+`
+
+const resolvers = {
+  Query: {
+    ...
+    allAuthors: () => authors
+  },
+  Author: {
+    bookCount: (root) => {
+        let booksByAuthor = books.filter(book => book.author === root.name)
+        return booksByAuthor.length
+    }
+  }
+}
+```
+
+10. Go to GraphQL Playground and add a query to see if it returns the right info
+
+```
+query {
+  allAuthors {
+    name
+    bookCount
+  }
+}
+``
