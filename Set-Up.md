@@ -381,3 +381,12 @@ mutation {
 ## Nodemon
 
 1. Run `npm install --save-dev nodemon`
+
+2. Add scripts to _package.json_
+
+```
+  "scripts": {
+    "start": "node index.js",
+    "watch": "nodemon index.js"
+  },
+```
