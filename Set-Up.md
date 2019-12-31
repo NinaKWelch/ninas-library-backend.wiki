@@ -220,7 +220,7 @@ query {
     bookCount
   }
 }
-``
+```
 
 11. Add arguments to `allBooks` query
 
