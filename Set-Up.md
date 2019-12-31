@@ -221,3 +221,48 @@ query {
   }
 }
 ``
+
+11. Add arguments to `allBooks` query
+
+```
+const typeDefs = gql`
+  ...
+  type Query {
+    ...
+    allBooks(author: String, genre: String): [Book]
+    ...
+  }
+`
+
+const resolvers = {
+  Query: {
+    ...
+    allBooks: (root, args) => {
+        if (args.author) {
+          let booksByAuthor = books.filter(book => book.author === args.author)
+          return booksByAuthor
+        }
+
+        if (args.genre) {
+          let booksByGenre = books.filter(book => book.genres.includes(args.genre))
+          return booksByGenre
+        }
+
+        return books
+    },
+    ...
+  },
+  ...
+}
+```
+
+12. Go to GraphQL Playground and add a query to see if it returns the right info
+
+```
+query {
+  allBooks(author: "Robert Martin", genre: "refactoring") {
+    title
+    author
+  }
+}
+```
