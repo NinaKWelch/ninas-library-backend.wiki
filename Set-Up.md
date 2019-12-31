@@ -303,3 +303,34 @@ const resolvers = {
   }
 }
 ```
+
+14. Go to GraphQL Playground and add a book
+
+```
+mutation {
+  addBook(
+    title: "Pimeyden tango",
+    author: "Reijo Mäki",
+    published: 1997,
+    genres: ["crime"]
+  ) {
+    title,
+    author
+  }
+}
+```
+
+15. Check to see if the right info is returned
+
+```
+query {
+  allAuthors {
+    name
+    born
+    bookCount
+  }
+}
+```
+
+Value of `born` should be `null`.
+
