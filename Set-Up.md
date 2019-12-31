@@ -266,3 +266,40 @@ query {
   }
 }
 ```
+
+13. Create a possibility to add a book
+
+```
+const uuid = require('uuid/v1')
+...
+
+const typeDefs = gql`
+  ...
+  type Mutation {
+    addBook(
+      title: String!
+      author: String!
+      published: Int!
+      genres: [String!]!
+    ): Book
+  }
+`
+
+const resolvers = {
+  ...
+  Mutation: {
+    addBook: (root, args) => {
+      const findAuthor = authors.find(author => author.name === args.author)
+
+      if(!findAuthor) {
+        const author = { name: args.author, id: uuid() }
+        authors = authors.concat(author)
+      }
+      
+      const book = { ...args, id: uuid() }
+      books = books.concat(book)
+      return book
+    }
+  }
+}
+```
