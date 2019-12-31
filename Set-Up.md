@@ -377,3 +377,7 @@ mutation {
   }
 }
 ```
+
+## Nodemon
+
+1. Run `npm install --save-dev nodemon`
