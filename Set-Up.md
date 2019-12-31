@@ -334,3 +334,46 @@ query {
 
 Value of `born` should be `null`.
 
+16. Add a possibility to change year of birth
+
+```
+const typeDefs = gql`
+  ...
+  type Mutation {
+    ...
+    editAuthor(
+      name: String!
+      setBornTo: Int!
+    ): Author
+  }
+`
+
+const resolvers = {
+  ...
+  Mutation: {
+    ...
+    editAuthor: (root, args) => {
+      const author = authors.find(author => author.name === args.name)
+
+      if (!author) {
+        return null
+      }
+  
+      const updatedAuthor = { ...author, born: args.setBornTo }
+      authors = authors.map(author => author.name === args.name ? updatedAuthor : author)
+      return updatedAuthor
+    }   
+  }
+}
+```
+
+17. Go to GraphQL Playground and add a query to see if it returns the right info
+
+```
+mutation {
+  editAuthor(name: "Reijo Mäki", setBornTo: 1958) {
+    name
+    born
+  }
+}
+``
